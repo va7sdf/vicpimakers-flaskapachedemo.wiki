@@ -23,7 +23,7 @@ Install mod_wsgi for Apache
 
 ## Create Site
 
-Either clone or copy your site directory to /var/www.  (I prefer the latter to make juggling the permissions easier.)
+Either clone or copy your site directory to /var/www.  (I prefer the latter to make juggling the ownership / permissions easier.)
 
 Create a repos directory and move into it
 
@@ -49,7 +49,65 @@ Install the required Python modules for the app
 
     pip install -r requirements.txt
 
+Change ownership of site directory and files
+
+    sudo chown -R www-data:www-data /var/www/vicpimakers-flaskapachedemo
+
 ## Configuration
 
+Create a WSGI config file in the root of your site<br />
+(this file is included in the git repository, so you can skip creating it)
 
+    sudo vi /var/www/vicpimakers-flaskapachedemo/vicpimakers-flaskapachedemo.wsgi
+
+Copy the following to the config file
+
+```
+python_home = '/var/www/vicpimakers-flaskapachedemo/venv'
+
+import sys
+import site
+
+python_version = '.'.join(map(str, sys.version_info[:2]))
+site_packages = python_home + '/lib/python%s/site-packages' % python_version
+
+site.addsitedir(site_packages)
+
+sys.path.insert(0, '/var/www/vicpimakers-flaskapachedemo')
+from app import app as application
+```
+
+Create an Apache virtual host
+
+    sudo vi /etc/apache2/sites-available/vicpimakers-flaskapachedemo.conf
+
+Copy the following to the config file
+
+```
+<VirtualHost *:80>
+  ServerName vicpimakers-flaskapachedemo.com
+  ServerAdmin meetup@celesta.ca
+  WSGIScriptAlias / /var/www/vicpimakers-flaskapachedemo/vicpimakers-flaskapachedemo.wsgi
+  <Directory /var/www/vicpimakers-flaskapachedemo/vicpimakers-flaskapachedemo/>
+    Order allow,deny
+    Allow from all
+  </Directory>
+  Alias /static /var/www/vicpimakers-flaskapachedemo/vicpimakers-flaskapachedemo/static
+   <Directory /var/www/vicpimakers-flaskapachedemo/vicpimakers-flaskapachedemo/static/>
+    Order allow,deny
+    Allow from all
+  </Directory>
+  ErrorLog ${APACHE_LOG_DIR}/error.log
+  LogLevel warn
+  CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+```
+
+Enable the new site
+
+    sudo a2ensite vicpimakers-flaskapachedemo
+
+Restart Apache
+
+    service apache2 restart
 
