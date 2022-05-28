@@ -166,4 +166,6 @@ Test the site by visiting: http://vicpimakers-flaskapachedemo.com/
 
 ## Conclusion
 
-As you can see there are a few extra steps to deploy a Flask app on Apache.  We could have skipped creating a virtual environment for the site but, in my opinion, it's well work the effort to isolate your app.
+Now you can deploy your own Flask app to Apache following the instructions above.
+
+Any questions?
