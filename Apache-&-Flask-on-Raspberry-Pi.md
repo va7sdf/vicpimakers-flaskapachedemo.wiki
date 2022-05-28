@@ -7,7 +7,7 @@ In today's presentation we will learn how to deploy a Flask application to Apach
 See previous presentation at, https://github.com/va7sdf/vicpimakers-flaskdemos/wiki
 
 
-## Installation
+## Install Prerequisites
 
 Install Python 3.x with PIP and virtual environment modules
 
