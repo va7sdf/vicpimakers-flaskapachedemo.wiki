@@ -37,6 +37,14 @@ Copy the demo site to /var/www/
 
     sudo cp -R ~/repos/vicpimakers-flaskapachedemo /var/www/
 
+Change current working directory to /var/www/vicpimakers-flaskapachedemo
+
+    cd /var/www/vicpimakers-flaskapachedemo
+
+Change ownership of site directory and files to your username and group
+
+    sudo chown -R pi:pi vicpimakers-flaskapachedemo
+
 Create a Python virtual environment
 
     python3 -m venv venv
@@ -47,11 +55,23 @@ Activate the virtual environment
 
 Install the required Python modules for the app
 
-    pip install -r requirements.txt
+    pip3 install -r requirements.txt
 
 Change ownership of site directory and files
 
     sudo chown -R www-data:www-data /var/www/vicpimakers-flaskapachedemo
+
+[OPTIONAL] Test the site with the Flask development server
+
+Start the development server
+
+    flask run
+
+Note the warning: "This is a development server. Do not use it in a production deployment. Use a production WSGI server instead."  Apache is our production WSGI server.
+
+Visit the site: http://localhost:5000/
+
+Stop the development server by pressing CTRL+C
 
 ## Configuration
 
