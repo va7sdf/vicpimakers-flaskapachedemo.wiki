@@ -13,4 +13,10 @@ sudo apt install python3 python3-pip python3-venv
 
 sudo apt install libapache2-mod-wsgi-py3
 
+## Configuration
+
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
 
