@@ -1,3 +1,16 @@
 # Introduction
 
-https://github.com/va7sdf/vicpimakers-flaskdemos/wiki
+In today's presentation we will learn how to deploy a Flask application to Apache, a [WSGI](https://en.wikipedia.org/wiki/Web_Server_Gateway_Interface) compliant web server.
+
+## Review
+
+See previous presentation at, https://github.com/va7sdf/vicpimakers-flaskdemos/wiki
+
+
+## Installation
+
+sudo apt install python3 python3-pip python3-venv
+
+sudo apt install libapache2-mod-wsgi-py3
+
+
