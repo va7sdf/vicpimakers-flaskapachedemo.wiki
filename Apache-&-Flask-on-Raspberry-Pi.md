@@ -6,6 +6,11 @@ In today's presentation we will learn how to deploy a Flask application to Apach
 
 See previous presentation at, https://github.com/va7sdf/vicpimakers-flaskdemos/wiki
 
+## Demo
+
+We will start with quick demo based on the article "Setup Flask with Apache and wsgi" by The Geek Search (https://www.thegeeksearch.com/setup-flask-with-apache-and-wsgi/).  This tutorial shows you how to create a simple Flask app and serve it by Apache.
+
+The only issue I have with this article and other beginning tutorials is that they rely on Flask and other modules being installed globally.  I modified it to use a virtual environment with modules installed there.
 
 ## Install Prerequisites
 
@@ -127,7 +132,20 @@ Enable the new site
 
     sudo a2ensite vicpimakers-flaskapachedemo
 
-Restart Apache
+Reload Apache
 
-    service apache2 restart
+    sudo systemctl reload apache2
 
+[OPTIONAL] Add entry to your hosts file
+
+Append a hosts record to the /etc/hosts file if the site is run locally without a domain name and/or DNS entry
+
+    sudo vi /etc/hosts
+
+Insert the following at the bottom of the file
+
+    127.0.0.1	vicpimakers-flaskapachedemo.com
+
+Test the site by visiting: http://vicpimakers-flaskapachedemo.com/
+
+## Conclusion
