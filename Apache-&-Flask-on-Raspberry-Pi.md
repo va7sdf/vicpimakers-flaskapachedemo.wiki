@@ -2,7 +2,11 @@
 
 In today's presentation we will learn how to deploy a Flask application to Apache, a [WSGI](https://en.wikipedia.org/wiki/Web_Server_Gateway_Interface) compliant web server.
 
-We will do the following:
+Why do we have to deploy an app to Apache, when Flask has a built in server?  The built-in server is meant for development only, and it even states, "This is a development server. Do not use it in a production deployment. Use a production WSGI server instead."  Apache is a production WSGI server.
+
+Why Apache and not nginx or another WSGI aware server?  I've only used Apache both personally and have set up Flask apps on my work servers, which are running Apache too.
+
+What are we going to cover?  We will:
 
 * review Flask;
 * demonstrate an app from another tutorial;
@@ -10,6 +14,11 @@ We will do the following:
 * create a new site;
 * configure the new site; and,
 * test the new site.
+
+What's excluded from this presentation?  The following:
+
+* IPv6 (Apache probably handles it out of the box)
+* Security, such as SSL (the demonstration is local and disposable) 
 
 ## Review
 
@@ -80,8 +89,6 @@ Change ownership of site directory and files
 Start the development server
 
     flask run
-
-Note the warning: "This is a development server. Do not use it in a production deployment. Use a production WSGI server instead."  Apache is our production WSGI server.
 
 Visit the site: http://localhost:5000/
 
@@ -159,3 +166,4 @@ Test the site by visiting: http://vicpimakers-flaskapachedemo.com/
 
 ## Conclusion
 
+As you can see there are a few extra steps to deploy a Flask app on Apache.  We could have skipped creating a virtual environment for the site but, in my opinion, it's well work the effort to isolate your app.
