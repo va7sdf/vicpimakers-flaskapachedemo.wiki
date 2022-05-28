@@ -2,6 +2,15 @@
 
 In today's presentation we will learn how to deploy a Flask application to Apache, a [WSGI](https://en.wikipedia.org/wiki/Web_Server_Gateway_Interface) compliant web server.
 
+We will do the following:
+
+* review Flask;
+* demonstrate an app from another tutorial;
+* install any prerequisites;
+* create a new site;
+* configure the new site; and,
+* test the new site.
+
 ## Review
 
 See previous presentation at, https://github.com/va7sdf/vicpimakers-flaskdemos/wiki
@@ -78,7 +87,7 @@ Visit the site: http://localhost:5000/
 
 Stop the development server by pressing CTRL+C
 
-## Configuration
+## Configure Site
 
 Create a WSGI config file in the root of your site<br />
 (this file is included in the git repository, so you can skip creating it)
@@ -149,3 +158,4 @@ Insert the following at the bottom of the file
 Test the site by visiting: http://vicpimakers-flaskapachedemo.com/
 
 ## Conclusion
+
