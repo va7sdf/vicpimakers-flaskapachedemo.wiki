@@ -21,10 +21,35 @@ Install mod_wsgi for Apache
 
     sudo apt install libapache2-mod-wsgi-py3
 
+## Create Site
+
+Either clone or copy your site directory to /var/www.  (I prefer the latter to make juggling the permissions easier.)
+
+Create a repos directory and move into it
+
+    mkdir ~/repos; cd repos
+
+Clone the demo site while in the repos directory
+
+    git clone git@github.com:va7sdf/vicpimakers-flaskapachedemo.git
+
+Copy the demo site to /var/www/
+
+    sudo cp -R ~/repos/vicpimakers-flaskapachedemo /var/www/
+
+Create a Python virtual environment
+
+    python3 -m venv venv
+
+Activate the virtual environment
+
+    source venv/bin/activate
+
+Install the required Python modules for the app
+
+    pip install -r requirements.txt
+
 ## Configuration
 
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
 
 
