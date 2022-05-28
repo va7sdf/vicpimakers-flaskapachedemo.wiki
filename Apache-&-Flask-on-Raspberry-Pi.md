@@ -9,9 +9,17 @@ See previous presentation at, https://github.com/va7sdf/vicpimakers-flaskdemos/w
 
 ## Installation
 
-sudo apt install python3 python3-pip python3-venv
+Install Python 3.x with PIP and virtual environment modules
 
-sudo apt install libapache2-mod-wsgi-py3
+    sudo apt install python3 python3-pip python3-venv
+
+Install Apache
+
+    sudo apt install apache2
+
+Install mod_wsgi for Apache
+
+    sudo apt install libapache2-mod-wsgi-py3
 
 ## Configuration
 
